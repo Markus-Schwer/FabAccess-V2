@@ -2047,6 +2047,7 @@ export const $GetActiveUsageSessionDto = {
         usage: {
             description: 'The active usage session or null if none exists',
             nullable: true,
+            type: 'object',
             allOf: [
                 {
                     '$ref': '#/components/schemas/ResourceUsage'

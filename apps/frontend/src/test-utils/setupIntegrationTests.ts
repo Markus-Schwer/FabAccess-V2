@@ -28,9 +28,8 @@ jest.mock('@heroui/use-theme', () => ({
 // Mock the API module to handle import.meta
 jest.mock('../api/index', () => ({
   __esModule: true,
-  default: {
-    baseUrl: 'http://localhost:3000',
-  },
-  filenameToUrl: (filename: string) =>
-    `http://localhost:3000/resources/images/${filename}`,
+  default: jest.fn(),
+  getBaseUrl: () => 'http://localhost:3000',
+  filenameToUrl: (filename?: string) =>
+    filename ? `http://localhost:3000/resources/images/${filename}` : undefined,
 }));

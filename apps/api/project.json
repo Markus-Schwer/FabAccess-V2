@@ -3,42 +3,78 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/api/src",
   "projectType": "application",
-  "implicitDependencies": ["plugins-backend-sdk", "plugins-frontend-sdk"],
   "tags": [],
+  "implicitDependencies": [
+    "plugins-backend-sdk",
+    "plugins-frontend-sdk"
+  ],
   "targets": {
     "build": {
       "executor": "nx:run-commands",
       "cache": true,
-      "dependsOn": ["^build"],
+      "dependsOn": [
+        "^build"
+      ],
       "inputs": [
         "production",
         "^production",
         {
-          "externalDependencies": ["webpack-cli"]
+          "externalDependencies": [
+            "webpack-cli"
+          ]
+        },
+        "{workspaceRoot}/pnpm-workspace.yaml",
+        {
+          "json": "{workspaceRoot}/package.json",
+          "fields": [
+            "packageManager",
+            "pnpm.onlyBuiltDependencies",
+            "pnpm.neverBuiltDependencies",
+            "pnpm.allowBuilds",
+            "pnpm.supportedArchitectures",
+            "pnpm.patchedDependencies"
+          ]
+        },
+        {
+          "runtime": "node -e \"try{console.log('pnpm major '+require('child_process').execSync('pnpm --version',{stdio:['ignore','pipe','ignore']}).toString().trim().split('.')[0])}catch{console.log('pnpm major unavailable')}\""
         }
       ],
-      "outputs": ["{workspaceRoot}/dist/apps/api"],
+      "outputs": [
+        "{workspaceRoot}/dist/apps/api"
+      ],
       "options": {
         "cwd": "apps/api",
         "command": "webpack-cli build",
-        "args": ["node-env=production"],
-        "tsPlugins": ["@nestjs/swagger/plugin"]
+        "args": [
+          "node-env=production"
+        ],
+        "tsPlugins": [
+          "@nestjs/swagger/plugin"
+        ]
       },
       "configurations": {
         "development": {
-          "args": ["node-env=development"]
+          "args": [
+            "node-env=development"
+          ]
         }
       }
     },
     "swagger-build": {
       "executor": "nx:run-commands",
       "cache": true,
-      "inputs": ["swagger"],
-      "outputs": ["{workspaceRoot}/dist/apps/{projectName}-swagger"],
+      "inputs": [
+        "swagger"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/apps/{projectName}-swagger"
+      ],
       "options": {
         "command": "webpack-cli build",
         "config": "apps/api/webpack.config.swagger.js",
-        "args": ["node-env=production"],
+        "args": [
+          "node-env=production"
+        ],
         "output-path": "dist/apps/api-swagger"
       }
     },
@@ -61,41 +97,19 @@
     },
     "export-swagger": {
       "executor": "nx:run-commands",
-      "dependsOn": ["swagger-build"],
+      "dependsOn": [
+        "swagger-build"
+      ],
       "cache": true,
-      "outputs": ["{workspaceRoot}/dist/apps/{projectName}-swagger/swagger.json"],
+      "outputs": [
+        "{workspaceRoot}/dist/apps/{projectName}-swagger/swagger.json"
+      ],
       "options": {
         "command": "AUTH_SESSION_SECRET=super-secret VITE_ATTRACCESS_URL=http://localhost:3000 AUTH_JWT_ORIGIN=ENV AUTH_JWT_SECRET=swagger-export-dummy-jwt-secret123 SMTP_SERVICE=SMTP SMTP_HOST=not-a-host SMTP_PORT=1234 SMTP_FROM=mail@fabaccess.org FRONTEND_URL=http://localhost:4200 node dist/apps/api-swagger/main.js"
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "cache": true,
-      "inputs": [
-        "default",
-        "^production",
-        "{workspaceRoot}/jest.preset.js",
-        {
-          "externalDependencies": ["jest"]
-        }
-      ],
-      "outputs": ["{workspaceRoot}/coverage/apps/api"],
-      "options": {
-        "jestConfig": "apps/api/jest.config.ts",
-        "testMatch": ["**/*.spec.ts", "!**/*.e2e.spec.ts"],
-        "passWithNoTests": true
-      }
-    },
-    "e2e": {
-      "executor": "@nx/jest:jest",
-      "cache": true,
-      "inputs": ["testing", "^production"],
-      "outputs": ["{workspaceRoot}/coverage/apps/api-e2e"],
-      "options": {
-        "jestConfig": "apps/api/jest.config.ts",
-        "testMatch": ["**/*.e2e.spec.ts"],
-        "passWithNoTests": true
-      }
+      "options": {}
     },
     "start-services": {
       "executor": "nx:run-commands",
@@ -103,47 +117,52 @@
         "command": "docker compose -f docker-compose.dev.yml up -d --remove-orphans"
       }
     },
-    "build-migration-datasource": {
-      "executor": "@nx/webpack:webpack",
-      "cache": true,
-      "inputs": ["typeorm"],
-      "outputs": ["{options.outputPath}"],
-      "options": {
-        "outputPath": "dist/apps/migrations",
-        "main": "apps/api/src/database/datasource.ts",
-        "tsConfig": "apps/api/tsconfig.app.json",
-        "webpackConfig": "apps/api/webpack.config.migrations.js"
-      }
-    },
     "migration-generate": {
       "executor": "nx:run-commands",
       "cache": false,
-      "dependsOn": ["build-migration-datasource"],
-      "outputs": ["{options.outputPath}"],
+      "dependsOn": [
+        "build-migration-datasource"
+      ],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "cwd": ".",
-        "commands": ["typeorm -d dist/apps/migrations/main.js migration:generate {args.name}"]
+        "commands": [
+          "typeorm -d dist/apps/migrations/main.js migration:generate {args.name}"
+        ]
       }
     },
     "migrations-run": {
       "executor": "nx:run-commands",
       "cache": false,
-      "dependsOn": ["build-migration-datasource"],
-      "outputs": ["{options.outputPath}"],
+      "dependsOn": [
+        "build-migration-datasource"
+      ],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "cwd": ".",
-        "commands": ["typeorm -d dist/apps/migrations/main.js migration:run"]
+        "commands": [
+          "typeorm -d dist/apps/migrations/main.js migration:run"
+        ]
       }
     },
-
     "migration-revert": {
       "executor": "nx:run-commands",
       "cache": false,
-      "dependsOn": ["build-migration-datasource"],
-      "outputs": ["{options.outputPath}"],
+      "dependsOn": [
+        "build-migration-datasource"
+      ],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "cwd": ".",
-        "commands": ["typeorm -d dist/apps/migrations/main.js migration:revert"]
+        "commands": [
+          "typeorm -d dist/apps/migrations/main.js migration:revert"
+        ]
       }
     },
     "lint": {
@@ -156,14 +175,33 @@
         "{projectRoot}/eslint.config.cjs",
         "{workspaceRoot}/tools/eslint-rules/**/*",
         {
-          "externalDependencies": ["eslint"]
+          "externalDependencies": [
+            "eslint"
+          ]
         }
       ],
-      "outputs": ["{options.outputFile}"],
+      "outputs": [
+        "{options.outputFile}"
+      ],
       "options": {
         "cwd": "apps/api",
         "command": "eslint .",
         "max-warnings": 0
+      }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "testing",
+        "^production"
+      ],
+      "outputs": [
+        "{workspaceRoot}/coverage/apps/api-e2e"
+      ],
+      "options": {
+        "cwd": "apps/api",
+        "command": "jest --config jest.config.e2e.ts --forceExit"
       }
     }
   }

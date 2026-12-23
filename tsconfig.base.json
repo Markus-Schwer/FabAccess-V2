@@ -25,7 +25,10 @@
       "@fabaccess/plugins-frontend-sdk": ["libs/plugins-frontend-sdk/src/index.ts"],
       "@fabaccess/plugins-frontend-ui": ["libs/plugins-frontend-ui/src/index.ts"],
       "@fabaccess/react-query-client": ["libs/react-query-client/src/index.ts"]
-    }
+    },
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"]
   },
   "exclude": ["node_modules", "tmp", "*.md"]
 }

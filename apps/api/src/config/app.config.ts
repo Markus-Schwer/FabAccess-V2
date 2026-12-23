@@ -64,7 +64,7 @@ const appConfigFactory = (): AppConfigType => {
   try {
     return AppEnvSchema.parse(process.env);
   } catch (e) {
-    console.error('Failed to parse App Environment Variables:', e.errors);
+    console.error('Failed to parse App Environment Variables:', e.issues);
     throw new Error('Invalid application environment configuration.');
   }
 };

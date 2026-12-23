@@ -3,7 +3,7 @@
 # which will read Node version from .nvmrc
 
 # Define ARG before FROM so it can be used in FROM
-ARG NODE_VERSION=20.10.0
+ARG NODE_VERSION=24.22.3
 
 # Single-stage Dockerfile that only copies pre-built artifacts
 FROM node:${NODE_VERSION}-alpine

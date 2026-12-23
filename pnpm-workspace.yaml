@@ -1,0 +1,66 @@
+packages:
+  - 'apps/*'
+  - 'libs/*'
+  - 'tools/generators'
+
+# Workspace packages are referenced with loose specs (e.g. "*") from other
+# importers; resolve those to the local workspace packages.
+linkWorkspacePackages: true
+
+# HeroUI sub-packages (@heroui/input, @heroui/button, ...) are imported directly
+# by app code but are only transitive deps of @heroui/react; hoist them so TS
+# and bundlers resolve them from the root node_modules.
+publicHoistPattern:
+  - '*@heroui/*'
+
+# pnpm >=11 decides dependency lifecycle scripts via allowBuilds.
+# bcrypt/sqlite3 need their install scripts to fetch/build the native binding;
+# nx/@swc/core/esbuild postinstalls validate their platform binaries.
+allowBuilds:
+  bcrypt: true
+  sqlite3: true
+  nx: true
+  '@swc/core': true
+  esbuild: true
+  '@heroui/shared-utils': false
+  '@nestjs/core': false
+  '@parcel/watcher': false
+  '@scarf/scarf': false
+  core-js: false
+  cypress: false
+  docsify: false
+  lmdb: false
+  msgpackr-extract: false
+  unrs-resolver: false
+
+minimumReleaseAgeExclude:
+  - '@nestjs/common@11.2.15'
+  - '@nestjs/core@11.2.15'
+  - '@nestjs/platform-express@11.2.15'
+  - '@nestjs/platform-ws@11.2.15'
+  - '@nestjs/testing@11.2.15'
+  - '@nestjs/websockets@11.2.15'
+  - '@isaacs/nonrecursive-glob-match@1.1.10'
+  - glob@15.0.10
+  - minimatch@11.0.22
+  - nodemailer@11.1.0
+  - path-scurry@4.1.5
+
+# Security overrides (Phase 3e): force patched versions where the parent
+# package cannot be updated. Version-scoped so unrelated majors are untouched.
+overrides:
+  'handlebars@4.7.8': 4.7.10
+  'tar@6.2.1': 8.1.12
+  'koa@2.15.4': 2.16.4
+  'websocket-driver@0.7.5': 0.8.3
+  'uuid@8.3.2': 11.1.1
+  'dompurify@3.4.17': 3.5.2
+  'semver@7.7.4': 7.8.6
+  'postcss-selector-parser@6.0.10': 6.1.6
+  'glob@13.0.6': 15.0.10
+  'glob@10.5.0': 15.0.10
+  'glob@11.1.0': 15.0.10
+  'minimatch@>=9 <11.0.10': 11.0.10
+  'domutils@2.8.0': 4.1.0
+  'tinypool@1.1.1': 2.1.2
+  'tar@7.5.24': 8.1.12

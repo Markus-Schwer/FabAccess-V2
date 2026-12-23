@@ -4,7 +4,7 @@ import { PluginManifest, PluginManifestSchema, LoadedPluginManifest } from './pl
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { FileUpload } from '../common/types/file-upload.types';
 import { rename, rm } from 'fs/promises';
-import decompress from 'decompress';
+import decompress from '@xhmikosr/decompress';
 import { nanoid } from 'nanoid';
 import { spawn } from 'child_process';
 

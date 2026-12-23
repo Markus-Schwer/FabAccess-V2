@@ -67,4 +67,4 @@ if [[ "$VERSION_TAG" != "latest" ]]; then
   echo "Docker image built successfully with tags: fabaccess:${VERSION_TAG}, fabaccess:latest"
 else
   echo "Docker image built successfully with tag: fabaccess:latest"
-fi 
+fi
