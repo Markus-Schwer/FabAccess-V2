@@ -138,7 +138,9 @@ export class UsersService {
             method: 'GET',
             url: '/api/users/me',
             errors: {
-                401: 'Unauthorized'
+                401: `User is not authenticated.
+
+Unauthorized`
             }
         });
     }
@@ -274,7 +276,9 @@ export class UsersService {
             mediaType: 'application/json',
             errors: {
                 400: 'Invalid input data.',
-                401: 'Unauthorized'
+                401: `User is not authenticated.
+
+Unauthorized`
             }
         });
     }
@@ -371,7 +375,9 @@ export class AuthenticationService {
             method: 'DELETE',
             url: '/api/auth/session',
             errors: {
-                401: 'Unauthorized'
+                401: `Unauthorized - User is not authenticated
+
+Unauthorized`
             }
         });
     }
@@ -677,7 +683,9 @@ export class ResourcesService {
                 onlyWithPermissions: data.onlyWithPermissions
             },
             errors: {
-                401: 'Unauthorized'
+                401: `Unauthorized - User is not authenticated
+
+Unauthorized`
             }
         });
     }
@@ -709,7 +717,9 @@ export class ResourcesService {
                 id: data.id
             },
             errors: {
-                401: 'Unauthorized',
+                401: `Unauthorized - User is not authenticated
+
+Unauthorized`,
                 404: 'Resource not found'
             }
         });
@@ -932,7 +942,9 @@ export class ResourcesService {
             mediaType: 'application/json',
             errors: {
                 400: 'Bad Request - Invalid input data',
-                401: 'Unauthorized',
+                401: `Unauthorized - User is not authenticated
+
+Unauthorized`,
                 404: 'Resource not found'
             }
         });
@@ -957,7 +969,9 @@ export class ResourcesService {
             mediaType: 'application/json',
             errors: {
                 400: 'Bad Request - Invalid input data or no active session',
-                401: 'Unauthorized',
+                401: `Unauthorized - User is not authenticated
+
+Unauthorized`,
                 404: 'Resource or session not found'
             }
         });
@@ -987,7 +1001,9 @@ export class ResourcesService {
             },
             errors: {
                 400: 'Bad Request - Invalid pagination parameters',
-                401: 'Unauthorized',
+                401: `Unauthorized - User is not authenticated
+
+Unauthorized`,
                 404: 'Resource not found'
             }
         });
@@ -1008,7 +1024,9 @@ export class ResourcesService {
                 resourceId: data.resourceId
             },
             errors: {
-                401: 'Unauthorized',
+                401: `Unauthorized - User is not authenticated
+
+Unauthorized`,
                 404: 'Resource not found'
             }
         });

@@ -11,7 +11,7 @@ const FindOneOptionsSchema = z
   .object({
     id: z.number(),
     username: z.string().min(1),
-    email: z.string().email(),
+    email: z.email(),
     externalIdentifier: z.string().optional(),
     emailChangeToken: z.string().optional(),
   })

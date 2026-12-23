@@ -1,12 +1,26 @@
 {
   "name": "@fabaccess/source",
   "$schema": "node_modules/nx/schemas/project-schema.json",
+  "includedScripts": [],
   "targets": {
     "lint": {
-      "executor": "@nx/eslint:lint",
+      "executor": "nx:run-commands",
+      "cache": true,
       "options": {
-        "lintFilePatterns": ["*.{js,ts}", "docs/**/*.md"]
-      }
+        "command": "eslint '*.{js,ts}'"
+      },
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/eslint.config.cjs",
+        "{projectRoot}/eslint.config.cjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": [
+            "eslint"
+          ]
+        }
+      ]
     },
     "local-registry": {
       "executor": "@nx/js:verdaccio",
@@ -15,6 +29,9 @@
         "config": ".verdaccio/config.yml",
         "storage": "tmp/local-registry/storage"
       }
+    },
+    "test": {
+      "options": {}
     }
   }
 }

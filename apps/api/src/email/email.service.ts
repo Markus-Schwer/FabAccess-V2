@@ -29,11 +29,11 @@ export class EmailService {
     this.logger.debug(`EmailService initialized with FRONTEND_URL: ${this.frontendUrl}`);
   }
 
-  private convertTemplate(template: EmailTemplate, context: Record<string, unknown>) {
+  private async convertTemplate(template: EmailTemplate, context: Record<string, unknown>) {
     const subjectTemplate = Handlebars.compile(template.subject);
     const subject = subjectTemplate(context);
 
-    const bodyMjml = this.mjmlService.validateAndConvert(template.body);
+    const bodyMjml = await this.mjmlService.validateAndConvert(template.body);
     const bodyTemplate = Handlebars.compile(bodyMjml);
     const body = bodyTemplate(context);
 
@@ -47,7 +47,7 @@ export class EmailService {
     try {
       const dbTemplate = await this.emailTemplateService.findOne(templateType);
 
-      const { subject, body } = this.convertTemplate(dbTemplate, context);
+      const { subject, body } = await this.convertTemplate(dbTemplate, context);
 
       this.logger.debug(
         `Sending email to: ${user.email} using ${templateType} template with subject: ${dbTemplate.subject}`

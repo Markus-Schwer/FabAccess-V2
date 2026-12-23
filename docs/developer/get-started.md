@@ -64,8 +64,8 @@ FabAccess follows an Nx monorepo structure, organized into apps and libs:
 
 ### Prerequisites
 
-- Node.js (20.10.0 or higher)
-- pnpm (8.0.0 or higher)
+- Node.js (24.11.0 or higher)
+- pnpm (12.0.0 or higher)
 - Docker and Docker Compose (for development with containerized services)
 
 ### Installation

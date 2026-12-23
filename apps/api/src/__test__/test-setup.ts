@@ -44,8 +44,8 @@ export class TestSetup {
   }
 
   async appIsRunning() {
-    // verify api is running by calling the /api/ping endpoint
-    const response = await this.getRequest().get('/api/ping');
+    // verify api is running by calling the /api/info endpoint
+    const response = await this.getRequest().get('/api/info');
     return response.status === 200;
   }
 
@@ -61,6 +61,11 @@ export class TestSetup {
         systemPermissions: permissions,
       });
     }
+
+    // verify the email address so the user can log in via the local strategy
+    user = await TestSetup.usersService.updateOne(user.id, {
+      isEmailVerified: true,
+    });
 
     await TestSetup.authService.addAuthenticationDetails(user.id, {
       type: AuthenticationType.LOCAL_PASSWORD,

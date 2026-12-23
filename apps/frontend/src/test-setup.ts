@@ -1,5 +1,12 @@
 import '@testing-library/jest-dom';
+import { TextDecoder, TextEncoder } from 'util';
 import './test-utils/setupIntegrationTests';
+
+// React Router 7 references TextEncoder/TextDecoder at import time; jsdom
+// (Jest 29) does not provide them, so polyfill from Node's util module.
+if (typeof globalThis.TextEncoder === 'undefined') {
+  Object.assign(globalThis, { TextEncoder, TextDecoder });
+}
 
 // Mock import.meta for Vite environment variables
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

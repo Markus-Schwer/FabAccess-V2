@@ -2582,6 +2582,8 @@ export type $OpenApiTs = {
                  */
                 200: User;
                 /**
+                 * User is not authenticated.
+                 *
                  * Unauthorized
                  */
                 401: unknown;
@@ -2720,6 +2722,8 @@ export type $OpenApiTs = {
                  */
                 400: unknown;
                 /**
+                 * User is not authenticated.
+                 *
                  * Unauthorized
                  */
                 401: unknown;
@@ -2809,6 +2813,8 @@ export type $OpenApiTs = {
                     [key: string]: unknown;
                 };
                 /**
+                 * Unauthorized - User is not authenticated
+                 *
                  * Unauthorized
                  */
                 401: unknown;
@@ -3040,6 +3046,8 @@ export type $OpenApiTs = {
                  */
                 200: PaginatedResourceResponseDto;
                 /**
+                 * Unauthorized - User is not authenticated
+                 *
                  * Unauthorized
                  */
                 401: unknown;
@@ -3065,6 +3073,8 @@ export type $OpenApiTs = {
                  */
                 200: Resource;
                 /**
+                 * Unauthorized - User is not authenticated
+                 *
                  * Unauthorized
                  */
                 401: unknown;
@@ -3220,6 +3230,8 @@ export type $OpenApiTs = {
                  */
                 400: unknown;
                 /**
+                 * Unauthorized - User is not authenticated
+                 *
                  * Unauthorized
                  */
                 401: unknown;
@@ -3243,6 +3255,8 @@ export type $OpenApiTs = {
                  */
                 400: unknown;
                 /**
+                 * Unauthorized - User is not authenticated
+                 *
                  * Unauthorized
                  */
                 401: unknown;
@@ -3266,6 +3280,8 @@ export type $OpenApiTs = {
                  */
                 400: unknown;
                 /**
+                 * Unauthorized - User is not authenticated
+                 *
                  * Unauthorized
                  */
                 401: unknown;
@@ -3285,6 +3301,8 @@ export type $OpenApiTs = {
                  */
                 200: GetActiveUsageSessionDto;
                 /**
+                 * Unauthorized - User is not authenticated
+                 *
                  * Unauthorized
                  */
                 401: unknown;

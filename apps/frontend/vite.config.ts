@@ -1,16 +1,19 @@
 /// <reference types='vitest' />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import { nxCopyAssetsPlugin } from '@nx/vite/plugins/nx-copy-assets.plugin';
 import federation from '@originjs/vite-plugin-federation';
 import { VitePWA } from 'vite-plugin-pwa';
 import replace from '@rollup/plugin-replace';
 // @ts-expect-error - site.webmanifest.json is not a module
 import siteWebManifest from './src/service-worker/site.webmanifest.json';
+import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 // import MillionLint from '@million/lint';
 
 export default defineConfig({
+  resolve: {
+    tsconfigPaths: true,
+  },
   root: __dirname,
   cacheDir: '../../node_modules/.vite/apps/frontend',
   server: {
@@ -23,9 +26,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    nxViteTsPaths(),
     nxCopyAssetsPlugin([]),
-    // MillionLint.vite(),
     federation({
       name: 'fabaccess',
       remotes: {
@@ -62,6 +63,7 @@ export default defineConfig({
         enableWorkboxModulesLogs: true,
       },
     }),
+    nxReadySignal(),
   ],
   // Uncomment this if you are using workers.
   // worker: {

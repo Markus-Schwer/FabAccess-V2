@@ -7,13 +7,17 @@ export default {
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx'],
   coverageDirectory: '../../coverage/apps/frontend',
   testEnvironment: 'jsdom',
-  passWithNoTests: true,
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   moduleNameMapper: {
     '\\.svg$': 'identity-obj-proxy',
     '\\.css$': 'identity-obj-proxy',
   },
-  transformIgnorePatterns: ['node_modules/(?!(@fabaccess)/)'],
+  // pnpm-style paths: transform workspace libs and the ESM-hybrid packages
+  // (framer-motion/@heroui use dynamic import() internally, which Jest's CJS
+  // vm cannot execute unless it is transpiled to require()).
+  transformIgnorePatterns: [
+    'node_modules/(?!(?:.*)(?:@fabaccess|framer-motion|@heroui))',
+  ],
   globals: {
     'import.meta': {
       env: {},

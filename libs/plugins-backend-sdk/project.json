@@ -29,6 +29,14 @@
         "registry": "https://registry.npmjs.org/",
         "access": "public"
       }
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
     }
   }
 }
