@@ -1,0 +1,102 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "group:monorepos"
+  ],
+  "nix": {
+    "enabled": true
+  },
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "schedule": [
+    "before 6am on Monday"
+  ],
+  "postUpdateOptions": [
+    "pnpmDedupe"
+  ],
+  "minimumReleaseAge": "1 day",
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "ignoreTests": false,
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 2,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on the first day of the month"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Group non-major npm runtime dependency updates",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "npm runtime dependencies (non-major)"
+    },
+    {
+      "description": "Group non-major npm development dependency updates",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "npm dev dependencies (non-major)"
+    },
+    {
+      "description": "Group non-major GitHub Actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "GitHub Actions (non-major)"
+    },
+    {
+      "description": "Group non-major Dockerfile and Compose image updates",
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "container images (non-major)"
+    },
+    {
+      "description": "Group Nix flake updates on a monthly schedule",
+      "matchManagers": [
+        "nix"
+      ],
+      "schedule": [
+        "before 6am on the first day of the month"
+      ],
+      "groupName": "Nix flake inputs"
+    },
+    {
+      "description": "Group Node.js runtime updates across .nvmrc and the Dockerfile fallback",
+      "matchPackageNames": [
+        "node"
+      ],
+      "groupName": "Node.js runtime"
+    }
+  ]
+}
